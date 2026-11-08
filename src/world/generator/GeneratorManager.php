@@ -59,6 +59,8 @@ final class GeneratorManager{
 		$this->addGenerator(VoidGenerator::class, "void", fn() => null, fast: true, spawnPositionProvider: fn(int $seed) => new Vector3(0, -63, 0));
 		$this->addAlias("void", "empty");
 		$this->addAlias("void", "bedwars");
+		$this->addGenerator(Ocean::class, "ocean", fn() => null, fast: true, spawnPositionProvider: fn(int $seed) => new Vector3(0, Ocean::WATER_TOP + 1, 0));
+		$this->addAlias("ocean", "water");
 	}
 
 	/**
