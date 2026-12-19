@@ -32,7 +32,9 @@ use pocketmine\nbt\tag\CompoundTag;
 use pocketmine\nbt\tag\ListTag;
 use pocketmine\player\Player;
 use pocketmine\utils\Utils;
+use pocketmine\world\sound\FireworkLaunchSound;
 use function array_map;
+use function max;
 use function mt_rand;
 
 class FireworkRocket extends Item{
@@ -90,6 +92,23 @@ class FireworkRocket extends Item{
 		$this->explosions = $explosions;
 
 		return $this;
+	}
+
+	/**
+	 * Using a rocket while gliding boosts the player along their look direction.
+	 * One impulse instead of a rocket that rides along: the client keeps the speed itself.
+	 */
+	public function onClickAir(Player $player, Vector3 $directionVector, array &$returnedItems) : ItemUseResult{
+		if(!$player->isGliding()){
+			return ItemUseResult::NONE;
+		}
+		$speed = 1.5 + 0.2 * (max(1, $this->flightTimeMultiplier) - 1);
+		$player->setMotion($directionVector->normalize()->multiply($speed));
+		$player->getWorld()->addSound($player->getPosition(), new FireworkLaunchSound());
+
+		$this->pop();
+
+		return ItemUseResult::SUCCESS;
 	}
 
 	public function onInteractBlock(Player $player, Block $blockReplace, Block $blockClicked, int $face, Vector3 $clickVector, array &$returnedItems) : ItemUseResult{
