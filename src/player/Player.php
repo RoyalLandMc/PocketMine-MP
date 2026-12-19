@@ -106,6 +106,7 @@ use pocketmine\item\enchantment\EnchantmentInstance;
 use pocketmine\item\enchantment\MeleeWeaponEnchantment;
 use pocketmine\item\Item;
 use pocketmine\item\ItemUseResult;
+use pocketmine\item\Mace;
 use pocketmine\item\Releasable;
 use pocketmine\item\Shield;
 use pocketmine\lang\KnownTranslationFactory;
@@ -286,6 +287,8 @@ class Player extends Human implements CommandSender, ChunkListener, IPlayer, Nev
 	protected ?float $lastMovementProcess = null;
 
 	protected int $inAirTicks = 0;
+	/** Y where a wind burst launched this player; falls are only counted below this height. */
+	protected ?float $fallDamageImpulseY = null;
 
 	protected float $stepHeight = 0.6;
 
@@ -642,6 +645,19 @@ class Player extends Human implements CommandSender, ChunkListener, IPlayer, Nev
 	public function resetFallDistance() : void{
 		parent::resetFallDistance();
 		$this->inAirTicks = 0;
+		$this->fallDamageImpulseY = null;
+	}
+
+	/**
+	 * Marks the player as launched by a wind burst at the given height: until the player lands, fall damage only
+	 * counts the distance fallen below that height.
+	 */
+	public function setFallDamageImpulseY(?float $y) : void{
+		$this->fallDamageImpulseY = $y;
+	}
+
+	public function getFallDamageImpulseY() : ?float{
+		return $this->fallDamageImpulseY;
 	}
 
 	public function getViewDistance() : int{
@@ -1501,6 +1517,9 @@ class Player extends Human implements CommandSender, ChunkListener, IPlayer, Nev
 	}
 
 	protected function calculateFallDamage(float $fallDistance) : float{
+		if($this->fallDamageImpulseY !== null){
+			$fallDistance = min($fallDistance, max(0.0, $this->fallDamageImpulseY - $this->location->y));
+		}
 		return $this->flying ? 0 : parent::calculateFallDamage($fallDistance);
 	}
 
@@ -2038,6 +2057,11 @@ class Player extends Human implements CommandSender, ChunkListener, IPlayer, Nev
 		}
 		$ev->setModifier($meleeEnchantmentDamage, EntityDamageEvent::MODIFIER_WEAPON_ENCHANTMENTS);
 
+		$smash = $heldItem instanceof Mace && !$ev->isCancelled() && Mace::canSmashAttack($this);
+		if($smash){
+			$ev->setModifier($heldItem->getSmashDamageBonus($this->fallDistance), EntityDamageEvent::MODIFIER_SMASH);
+		}
+
 		if(!$this->isSprinting() && !$this->isFlying() && $this->fallDistance > 0 && !$this->effectManager->has(VanillaEffects::BLINDNESS()) && !$this->isUnderwater()){
 			$ev->setModifier($ev->getFinalDamage() / 2, EntityDamageEvent::MODIFIER_CRITICAL);
 		}
@@ -2059,6 +2083,10 @@ class Player extends Human implements CommandSender, ChunkListener, IPlayer, Nev
 		}
 		if($ev->getModifier(EntityDamageEvent::MODIFIER_WEAPON_ENCHANTMENTS) > 0 && $entity instanceof Living){
 			$entity->broadcastAnimation(new MagicHitAnimation($entity));
+		}
+
+		if($smash && $heldItem instanceof Mace){
+			$heldItem->onSmashHit($this, $entity);
 		}
 
 		foreach($meleeEnchantments as $enchantment){

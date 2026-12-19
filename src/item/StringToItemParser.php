@@ -1372,6 +1372,7 @@ final class StringToItemParser extends StringToTParser{
 		$result->register("birch_hanging_sign", fn() => Items::BIRCH_HANGING_SIGN());
 		$result->register("blaze_powder", fn() => Items::BLAZE_POWDER());
 		$result->register("blaze_rod", fn() => Items::BLAZE_ROD());
+		$result->register("breeze_rod", fn() => Items::BREEZE_ROD());
 		$result->register("bleach", fn() => Items::BLEACH());
 		$result->register("boat", fn() => Items::OAK_BOAT());
 		$result->register("bone", fn() => Items::BONE());
@@ -1705,6 +1706,8 @@ final class StringToItemParser extends StringToTParser{
 		$result->register("tide_armor_trim_smithing_template", fn() => Items::TIDE_ARMOR_TRIM_SMITHING_TEMPLATE());
 		$result->register("totem", fn() => Items::TOTEM());
 		$result->register("trident", fn() => Items::TRIDENT());
+		$result->register("mace", fn() => Items::MACE());
+		$result->register("wind_charge", fn() => Items::WIND_CHARGE());
 		$result->register("turtle_helmet", fn() => Items::TURTLE_HELMET());
 		$result->register("vex_armor_trim_smithing_template", fn() => Items::VEX_ARMOR_TRIM_SMITHING_TEMPLATE());
 		$result->register("turtle_shell_piece", fn() => Items::SCUTE());

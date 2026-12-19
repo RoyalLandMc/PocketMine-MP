@@ -61,6 +61,9 @@ final class StringToEnchantmentParser extends StringToTParser{
 		$result->register("sharpness", fn() => VanillaEnchantments::SHARPNESS());
 		$result->register("silk_touch", fn() => VanillaEnchantments::SILK_TOUCH());
 		$result->register("swift_sneak", fn() => VanillaEnchantments::SWIFT_SNEAK());
+		$result->register("wind_burst", fn() => VanillaEnchantments::WIND_BURST());
+		$result->register("density", fn() => VanillaEnchantments::DENSITY());
+		$result->register("breach", fn() => VanillaEnchantments::BREACH());
 		$result->register("thorns", fn() => VanillaEnchantments::THORNS());
 		$result->register("unbreaking", fn() => VanillaEnchantments::UNBREAKING());
 		$result->register("vanishing", fn() => VanillaEnchantments::VANISHING());

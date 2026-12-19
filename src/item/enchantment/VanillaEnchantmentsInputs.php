@@ -315,6 +315,34 @@ final class VanillaEnchantmentsInputs extends RegistrySource{
 			fn(int $level) : int => 7 * $level + 10,
 			40
 		));
+
+		self::register("DENSITY", new Enchantment(
+			KnownTranslationFactory::enchantment_heavy_weapon_density(),
+			Rarity::UNCOMMON,
+			0,
+			0,
+			5,
+			fn(int $level) : int => 5 + ($level - 1) * 8,
+			20
+		));
+		self::register("BREACH", new Enchantment(
+			KnownTranslationFactory::enchantment_heavy_weapon_breach(),
+			Rarity::RARE,
+			0,
+			0,
+			4,
+			fn(int $level) : int => 15 + ($level - 1) * 9,
+			50
+		));
+		self::register("WIND_BURST", new Enchantment(
+			KnownTranslationFactory::enchantment_heavy_weapon_windburst(),
+			Rarity::RARE,
+			0,
+			0,
+			3,
+			fn(int $level) : int => 15 + ($level - 1) * 9,
+			50
+		));
 	}
 
 	protected function register(string $name, Enchantment $member) : void{

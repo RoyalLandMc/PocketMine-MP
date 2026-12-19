@@ -66,6 +66,9 @@ final class EnchantmentIdMap{
 		$this->register(EnchantmentIds::VANISHING, VanillaEnchantments::VANISHING());
 
 		$this->register(EnchantmentIds::SWIFT_SNEAK, VanillaEnchantments::SWIFT_SNEAK());
+		$this->register(EnchantmentIds::WIND_BURST, VanillaEnchantments::WIND_BURST());
+		$this->register(EnchantmentIds::DENSITY, VanillaEnchantments::DENSITY());
+		$this->register(EnchantmentIds::BREACH, VanillaEnchantments::BREACH());
 
 		$this->register(EnchantmentIds::RIPTIDE, VanillaEnchantments::RIPTIDE());
 		$this->register(EnchantmentIds::MULTISHOT, VanillaEnchantments::MULTISHOT());

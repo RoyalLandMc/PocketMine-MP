@@ -47,6 +47,7 @@ use pocketmine\item\Durable;
 use pocketmine\item\enchantment\Enchantment;
 use pocketmine\item\enchantment\VanillaEnchantments;
 use pocketmine\item\Item;
+use pocketmine\item\Mace;
 use pocketmine\math\AxisAlignedBB;
 use pocketmine\math\Vector3;
 use pocketmine\math\VoxelRayTrace;
@@ -454,7 +455,14 @@ abstract class Living extends Entity{
 		}
 		if($source->canBeReducedByArmor()){
 			//MCPE uses the same system as PC did pre-1.9
-			$source->setModifier(-$source->getFinalDamage() * $this->getArmorPoints() * 0.04, EntityDamageEvent::MODIFIER_ARMOR);
+			$armorEffectiveness = 1.0;
+			if($source instanceof EntityDamageByEntityEvent && $source->getCause() === EntityDamageEvent::CAUSE_ENTITY_ATTACK){
+				$damager = $source->getDamager();
+				if($damager instanceof Human && ($weapon = $damager->getInventory()->getItemInHand()) instanceof Mace){
+					$armorEffectiveness = $weapon->getArmorEffectiveness(); //Breach
+				}
+			}
+			$source->setModifier(-$source->getFinalDamage() * $this->getArmorPoints() * 0.04 * $armorEffectiveness, EntityDamageEvent::MODIFIER_ARMOR);
 		}
 
 		$cause = $source->getCause();

@@ -369,8 +369,11 @@ final class ItemTypeIds{
 	public const SHIELD = 20330;
 	public const ENDER_EYE = 20331;
 	public const CHEST_MINECART = 20332;
+	public const MACE = 20333;
+	public const WIND_CHARGE = 20334;
+	public const BREEZE_ROD = 20335;
 
-	public const FIRST_UNUSED_ITEM_ID = 20333;
+	public const FIRST_UNUSED_ITEM_ID = 20336;
 
 	private static int $nextDynamicId = self::FIRST_UNUSED_ITEM_ID;
 
